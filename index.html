@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KT영어는 기세다!!!!</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KT영어는 기세다">
+<meta name="theme-color" content="#14181F">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root {
+  --ground: #F6F7F9; --card: #FFFFFF; --fill: #F1F3F6; --fill-strong: #E6E9EE;
+  --text: #111214; --quiet: #636871; --faint: #9AA0A8; --key: #111214; --on-key: #FFFFFF;
+  --green: #15803D; --green-bg: rgba(21,128,61,0.11);
+  --amber: #B45309; --amber-bg: rgba(180,83,9,0.12);
+  --red: #B91C1C; --red-bg: rgba(185,28,28,0.10);
+  --radius-card: 20px; --radius-inner: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114; --card: #1B1D22; --fill: rgba(255,255,255,0.07); --fill-strong: rgba(255,255,255,0.12);
+    --text: #F4F5F7; --quiet: #B0B5C0; --faint: #7E8490; --key: #F4F5F7; --on-key: #111214;
+    --green: #4ADE80; --green-bg: rgba(74,222,128,0.15);
+    --amber: #FBBF24; --amber-bg: rgba(251,191,36,0.15);
+    --red: #F87171; --red-bg: rgba(248,113,113,0.15);
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--ground); color: var(--text); }
+body {
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all; overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom));
+}
+.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 13px; }
+.glyph { width: 18px; height: 18px; flex: none; display: inline-block; vertical-align: middle; }
+button, input, textarea, a.btn { font: inherit; color: inherit; -webkit-appearance: none; appearance: none; }
+button, a.btn, a.clip-card, a.phrase-pill { border: 0; cursor: pointer; transition: transform 120ms ease-out; text-decoration: none; }
+button:active, a.btn:active, a.clip-card:active, a.phrase-pill:active { transform: scale(0.97); }
+
+.hero {
+  background: #14181F url(_platform/backdrops/c3.jpg) center / cover;
+  color: #FFFFFF; border-radius: var(--radius-card); padding: 20px;
+  display: flex; flex-direction: column; gap: 12px; overflow: hidden;
+}
+html.public-web .hero {
+  background:
+    radial-gradient(120% 130% at 0% 0%, rgba(56,189,248,0.34) 0%, rgba(56,189,248,0) 46%),
+    radial-gradient(100% 100% at 100% 100%, rgba(21,128,61,0.42) 0%, rgba(21,128,61,0) 58%),
+    linear-gradient(145deg, #1C2432 0%, #14181F 55%, #0E1116 100%);
+}
+html.public-web .pickle-only { display: none !important; }
+.hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.hero-title { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.25; }
+.hero-sub { margin: 4px 0 0; font-size: 13px; color: rgba(255,255,255,0.78); }
+.hero-badge { background: rgba(255,255,255,0.16); color: #FFF; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+.hero-stats { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.hero-num { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.hero-num span { font-size: 15px; font-weight: 500; color: rgba(255,255,255,0.72); margin-left: 4px; }
+.hero-mini { font-size: 13px; color: rgba(255,255,255,0.8); }
+.bar-track { width: 100%; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.22); overflow: hidden; }
+.bar-fill { height: 100%; width: 0%; background: #FFF; border-radius: 999px; transition: width 220ms ease-out; }
+
+.lesson-bar { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; min-width: 0; }
+.lesson-bar::-webkit-scrollbar { display: none; }
+.lesson-pill {
+  min-height: 40px; padding: 0 15px; border-radius: 999px;
+  background: var(--card); color: var(--quiet);
+  font-size: 14px; font-weight: 700; white-space: nowrap; flex: none;
+}
+.lesson-pill.active { background: var(--key); color: var(--on-key); }
+
+.profile-box { display: flex; flex-direction: column; gap: 7px; }
+.profile-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.profile-label { font-size: 13px; font-weight: 700; color: var(--quiet); flex: none; }
+.profile-row .chips-scroll { flex: 1; }
+.profile-add { display: flex; align-items: center; gap: 6px; }
+.profile-input { flex: 1; min-width: 0; min-height: 40px; border: 0; border-radius: var(--radius-inner); background: var(--card); padding: 0 12px; font-size: 15px; outline: none; }
+.profile-input:focus { box-shadow: 0 0 0 2px var(--key); }
+
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; background: var(--card); padding: 5px; border-radius: 16px; }
+.tab {
+  min-height: 48px; border-radius: 12px; background: transparent; color: var(--quiet);
+  font-size: 12px; font-weight: 700; padding: 5px 4px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+}
+.tab small { font-size: 11px; font-weight: 500; opacity: 0.78; }
+.tab.active { background: var(--key); color: var(--on-key); }
+
+.chips-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; min-width: 0; }
+.chips-scroll::-webkit-scrollbar { display: none; }
+.chip { min-height: 36px; padding: 0 12px; border-radius: 999px; background: var(--card); color: var(--quiet); font-size: 13px; font-weight: 600; white-space: nowrap; flex: none; }
+.chip.active { background: var(--key); color: var(--on-key); }
+.chip-sm { min-height: 34px; padding: 0 11px; font-size: 12px; background: var(--fill); }
+.chip-sm.active { background: var(--key); color: var(--on-key); }
+
+.card { background: var(--card); border-radius: var(--radius-card); padding: 18px; display: flex; flex-direction: column; gap: 13px; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.tag { font-size: 12px; font-weight: 600; color: var(--quiet); background: var(--fill); padding: 4px 10px; border-radius: 999px; }
+.tag.green { color: var(--green); background: var(--green-bg); }
+.tag.amber { color: var(--amber); background: var(--amber-bg); }
+.tag.red { color: var(--red); background: var(--red-bg); }
+.sec-title { margin: 0; font-size: 17px; font-weight: 700; }
+.prompt-ko { margin: 4px 0 0; font-size: 22px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; text-wrap: balance; }
+.prompt-note { margin: 0; font-size: 13px; color: var(--quiet); line-height: 1.45; }
+
+.pattern-box { background: var(--fill); border-radius: var(--radius-inner); padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; }
+.pattern-en { font-size: 15px; font-weight: 700; }
+.pattern-ko { font-size: 13px; color: var(--quiet); line-height: 1.45; }
+.hint-box { background: var(--fill); border-radius: var(--radius-inner); padding: 12px 14px; font-size: 14px; line-height: 1.5; }
+.hint-label { font-size: 12px; font-weight: 600; color: var(--quiet); margin-bottom: 4px; }
+
+.answer-input { width: 100%; min-height: 68px; border: 0; border-radius: var(--radius-inner); background: var(--fill); padding: 14px; font-size: 16px; line-height: 1.45; resize: vertical; outline: none; }
+.answer-input::placeholder { color: var(--faint); }
+.answer-input:focus { box-shadow: 0 0 0 2px var(--key); }
+
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-main { flex: 1; min-height: 46px; border-radius: var(--radius-inner); background: var(--key); color: var(--on-key); font-size: 15px; font-weight: 700; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn-sub { min-height: 44px; border-radius: var(--radius-inner); background: var(--fill); color: var(--text); font-size: 14px; font-weight: 600; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn-ok { flex: 1; min-height: 44px; border-radius: var(--radius-inner); background: var(--green-bg); color: var(--green); font-size: 14px; font-weight: 700; }
+.btn-hard { flex: 1; min-height: 44px; border-radius: var(--radius-inner); background: var(--amber-bg); color: var(--amber); font-size: 14px; font-weight: 700; }
+.result-box { background: var(--fill); border-radius: var(--radius-inner); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.result-en { font-size: 17px; font-weight: 700; line-height: 1.45; }
+.nav-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.nav-btn { min-height: 44px; min-width: 82px; padding: 0 12px; border-radius: var(--radius-inner); background: var(--fill); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+.nav-btn:disabled { opacity: 0.35; cursor: default; }
+.nav-pos { font-size: 13px; color: var(--quiet); font-weight: 600; }
+
+.search-wrap { position: relative; }
+.search-input { width: 100%; min-height: 44px; border: 0; border-radius: var(--radius-inner); background: var(--card); padding: 0 14px 0 40px; font-size: 15px; outline: none; }
+.search-input::placeholder { color: var(--faint); }
+.search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--quiet); pointer-events: none; }
+.list-group-title { margin: 4px 4px 2px; font-size: 13px; font-weight: 700; color: var(--quiet); }
+.row-item { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; }
+.chk { width: 24px; height: 24px; margin-top: 2px; border-radius: 7px; border: 1.5px solid var(--quiet); background: transparent; flex: none; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.chk.done { background: var(--key); border-color: var(--key); color: var(--on-key); }
+.chk.hard { background: var(--amber-bg); border-color: var(--amber); color: var(--amber); font-weight: 700; font-size: 13px; }
+.row-body { flex: 1; min-width: 0; background: transparent; text-align: left; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.row-ko { font-size: 15px; font-weight: 600; line-height: 1.4; }
+.row-en { font-size: 14px; color: var(--quiet); line-height: 1.45; }
+.row-en.hidden-en { display: inline-block; background: var(--fill); padding: 4px 10px; border-radius: 8px; font-size: 13px; width: fit-content; }
+.row-meta { font-size: 12px; color: var(--faint); }
+
+.story-text { font-size: 16px; line-height: 1.85; }
+.would-chip { display: inline; padding: 2px 6px; border-radius: 7px; background: var(--fill-strong); font-weight: 600; cursor: pointer; }
+.would-chip.active { background: var(--key); color: var(--on-key); }
+.usage-card { background: var(--fill); border-radius: var(--radius-inner); padding: 14px; }
+.usage-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border-radius: var(--radius-inner); background: var(--fill); width: 100%; text-align: left; }
+.usage-item.active { background: var(--key); color: var(--on-key); }
+.usage-item.active .u-desc { color: rgba(255,255,255,0.75); }
+@media (prefers-color-scheme: dark) { .usage-item.active .u-desc { color: rgba(17,18,20,0.68); } }
+.u-phrase { font-size: 14px; font-weight: 700; }
+.u-desc { font-size: 12px; color: var(--quiet); }
+
+.clip-card { display: flex; flex-direction: column; gap: 5px; background: var(--fill); border-radius: var(--radius-inner); padding: 13px 14px; color: var(--text); }
+.clip-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.clip-quote { font-size: 15px; font-weight: 700; line-height: 1.4; }
+.clip-title { font-size: 13px; color: var(--quiet); }
+.phrase-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.phrase-pill { min-height: 38px; padding: 7px 12px; border-radius: 12px; background: var(--fill); color: var(--text); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+
+.drive-btn-big { width: 100%; min-height: 54px; border-radius: 14px; background: var(--key); color: var(--on-key); font-size: 17px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.drive-track { width: 100%; min-height: 54px; border-radius: 14px; background: var(--fill); color: var(--text); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; }
+.drive-track.active { background: var(--key); color: var(--on-key); }
+.drive-track.active .dt-sub { color: rgba(255,255,255,0.75); }
+@media (prefers-color-scheme: dark) { .drive-track.active .dt-sub { color: rgba(17,18,20,0.68); } }
+.dt-title { font-size: 15px; font-weight: 700; }
+.dt-sub { font-size: 12px; color: var(--quiet); margin-top: 2px; }
+.dt-len { font-size: 13px; font-weight: 700; white-space: nowrap; }
+.drive-controls { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 8px; }
+audio.native-audio { width: 100%; height: 44px; border-radius: 12px; }
+.empty { text-align: center; padding: 26px 12px; color: var(--quiet); font-size: 14px; line-height: 1.5; }
+.hide { display: none !important; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="glyph-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="glyph-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="glyph-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+</svg>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <h1 class="hero-title">KT영어는 기세다!!!!</h1>
+        <p class="hero-sub" id="heroSub"></p>
+      </div>
+      <span class="hero-badge" id="heroLessonBadge">#15</span>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-num" id="heroDone">0<span>/ 0</span></div>
+      <div class="hero-mini" id="heroHard">헷갈림 0개</div>
+    </div>
+    <div class="bar-track"><div class="bar-fill" id="heroBar"></div></div>
+  </section>
+
+  <div class="lesson-bar" id="lessonBar"></div>
+
+  <div class="profile-box">
+    <div class="profile-row">
+      <span class="profile-label" id="profileLabel">내 이름</span>
+      <div class="chips-scroll" id="profileChips" role="group" aria-labelledby="profileLabel"></div>
+      <button class="chip chip-sm" id="addProfileBtn" type="button">+ 이름 추가</button>
+    </div>
+    <div class="profile-add hide" id="profileAddRow">
+      <input class="profile-input" id="profileInput" type="text" maxlength="12" placeholder="이름 입력 (최대 12자)" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button class="chip chip-sm active" id="profileSaveBtn" type="button">추가</button>
+      <button class="chip chip-sm" id="profileCancelBtn" type="button">취소</button>
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="learn" type="button">1단계<small>학습</small></button>
+    <button class="tab" data-tab="speak" type="button">2단계<small>말하기</small></button>
+    <button class="tab" data-tab="video" type="button">3단계<small>영상</small></button>
+    <button class="tab" data-tab="drive" type="button">운전<small>듣기</small></button>
+  </nav>
+
+  <section id="panel-learn" style="display:flex;flex-direction:column;gap:12px;">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="sec-title" id="learnTitle">핵심 패턴</h2>
+        <span class="tag" id="learnCountTag"></span>
+      </div>
+      <div id="patternList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      <button class="btn-main" id="goStep2Btn" type="button">2단계 묻고 말하러 가기<svg class="glyph"><use href="#glyph-chevron-right"></use></svg></button>
+    </div>
+
+    <div class="card" id="storyCard">
+      <div class="card-head"><h2 class="sec-title">스토리로 보는 would 7가지</h2><span class="tag">#15 p.48~50</span></div>
+      <div class="story-text" id="storyParagraph"></div>
+      <div class="usage-card" id="storyDetail"></div>
+      <div style="display:flex;flex-direction:column;gap:6px;" id="storyList"></div>
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-icon"><svg class="glyph"><use href="#glyph-search"></use></svg></span>
+      <input class="search-input" id="searchInput" type="search" placeholder="이 회차 문장 검색">
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+      <div class="chips-scroll" id="listCats" style="flex:1;"></div>
+      <button class="chip chip-sm" id="toggleAllEnBtn" type="button">영어 숨기기</button>
+    </div>
+    <div id="listContainer" style="display:flex;flex-direction:column;gap:12px;"></div>
+  </section>
+
+  <section id="panel-speak" class="hide" style="display:flex;flex-direction:column;gap:12px;">
+    <div class="chips-scroll" id="quizCats"></div>
+    <div style="display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+      <div style="display:flex;gap:6px;">
+        <button class="chip chip-sm active" data-mode="all" type="button">전체</button>
+        <button class="chip chip-sm" data-mode="todo" type="button">미완료만</button>
+        <button class="chip chip-sm" data-mode="hard" type="button">헷갈림만</button>
+      </div>
+      <button class="chip chip-sm" id="shuffleBtn" type="button">섞기</button>
+    </div>
+
+    <div class="card" id="quizCard">
+      <div class="card-head">
+        <span class="tag" id="qCatTag"></span>
+        <span class="tag" id="qStatusTag"></span>
+      </div>
+      <p class="prompt-ko" id="qKo"></p>
+      <p class="prompt-note" id="qPattern"></p>
+      <div class="hint-box hide" id="qHintBox"><div class="hint-label">포인트</div><div id="qHintText"></div></div>
+      <textarea class="answer-input" id="qInput" placeholder="소리 내어 말해 보고, 영어로 적어 보세요"></textarea>
+      <div class="btn-row">
+        <button class="btn-sub" id="hintBtn" type="button">힌트</button>
+        <button class="btn-main" id="checkBtn" type="button">정답 확인</button>
+      </div>
+      <div class="result-box hide" id="qResult">
+        <div id="qJudge"></div>
+        <div class="result-en" id="qEn"></div>
+        <a class="btn btn-sub" id="qClipLink" href="https://www.playphrase.me/" target="_blank" style="min-height:40px;font-size:13px;"><svg class="glyph"><use href="#glyph-play"></use></svg>짧은 영화 문구 보기</a>
+        <div class="btn-row">
+          <button class="btn-hard" id="markHardBtn" type="button">헷갈려요</button>
+          <button class="btn-ok" id="markDoneBtn" type="button">알아요 (완료)</button>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button class="nav-btn" id="prevBtn" type="button"><svg class="glyph"><use href="#glyph-chevron-left"></use></svg>이전</button>
+        <span class="nav-pos" id="qPos">1 / 1</span>
+        <button class="nav-btn" id="nextBtn" type="button">다음<svg class="glyph"><use href="#glyph-chevron-right"></use></svg></button>
+      </div>
+    </div>
+    <div class="card hide" id="quizEmpty"><div class="empty">이 조건에 해당하는 문장이 없어요.</div></div>
+    <div class="card pickle-only">
+      <div class="card-head"><span class="tag">채팅에서 질문하기</span></div>
+      <a class="btn btn-main" href="prompt:KT영어는 기세다 앱에서 헷갈림 체크한 표현들 쉬운 설명이랑 추가 예문으로 같이 복습해 줘!">헷갈린 문장 물어보기</a>
+    </div>
+  </section>
+
+  <section id="panel-video" class="hide" style="display:flex;flex-direction:column;gap:12px;">
+    <div class="card" id="lessonMoviesCard">
+      <div class="card-head"><h2 class="sec-title">교재 속 영화 명대사</h2><span class="tag" id="movieLessonTag"></span></div>
+      <div id="lessonMoviesList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2 class="sec-title">실제 YouTube 영화 클립</h2><span class="tag">바로 열기</span></div>
+      <a class="clip-card" href="https://www.youtube.com/watch?v=cfNzZre-sIU">
+        <div class="clip-top"><span class="tag">Would you like ~?</span><span class="row-meta">3:28</span></div>
+        <div class="clip-quote">“Would you like it gift-wrapped?”</div>
+        <div class="clip-title">Love Actually (2003) · Movieclips</div>
+      </a>
+      <a class="clip-card" href="https://www.youtube.com/watch?v=IjrWOZby8s8">
+        <div class="clip-top"><span class="tag">Why would I ~?</span><span class="row-meta">1:53</span></div>
+        <div class="clip-quote">“Now why would I know that?”</div>
+        <div class="clip-title">The Bourne Identity (2002) · Movieclips</div>
+      </a>
+      <a class="clip-card" href="https://www.youtube.com/watch?v=u3xIs0aajN4">
+        <div class="clip-top"><span class="tag">How would I know?</span><span class="row-meta">2:23</span></div>
+        <div class="clip-quote">“How would I know?”</div>
+        <div class="clip-title">Rosencrantz &amp; Guildenstern Are Dead · Movieclips</div>
+      </a>
+      <a class="clip-card" href="https://www.youtube.com/watch?v=h1gGk291Op4">
+        <div class="clip-top"><span class="tag">정중한 표현</span><span class="row-meta">5:40</span></div>
+        <div class="clip-quote">Polite English - WANT &amp; WOULD LIKE</div>
+        <div class="clip-title">engVid</div>
+      </a>
+      <a class="clip-card" href="https://www.youtube.com/watch?v=rNfUwkD5Ns4">
+        <div class="clip-top"><span class="tag">제안·초대</span><span class="row-meta">8:59</span></div>
+        <div class="clip-quote">Would you like...? (polite requests)</div>
+        <div class="clip-title">English with Jennifer</div>
+      </a>
+    </div>
+  </section>
+
+  <section id="panel-drive" class="hide" style="display:flex;flex-direction:column;gap:12px;">
+    <div class="card">
+      <div class="card-head"><h2 class="sec-title">운전하며 듣고 말하기</h2><span class="tag" id="driveTag">#15 여유 버전</span></div>
+      <p class="prompt-note">한국어 질문 → 약 3초 쉼(직접 말하기) → 원어민 영어 → 3초 쉼 → 다시 한 번! 위에서 회차를 고르면 그 회차 운전 MP3로 바뀌어요.</p>
+      <div id="driveTrackList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      <audio class="native-audio" id="driveAudio" controls preload="metadata" src="drive_full.mp3"></audio>
+      <div class="drive-controls">
+        <button class="btn-sub" id="rewBtn" type="button" style="min-height:52px;">-10초</button>
+        <button class="drive-btn-big" id="playToggleBtn" type="button" style="min-height:52px;">재생</button>
+        <button class="btn-sub" id="fwdBtn" type="button" style="min-height:52px;">+10초</button>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+        <div style="display:flex;gap:6px;">
+          <button class="chip chip-sm" data-rate="0.85" type="button">0.85x</button>
+          <button class="chip chip-sm active" data-rate="1" type="button">1.0x</button>
+          <button class="chip chip-sm" data-rate="1.2" type="button">1.2x</button>
+        </div>
+        <button class="chip chip-sm" id="loopBtn" type="button">반복 꺼짐</button>
+      </div>
+      <button class="btn-sub" id="downloadMp3Btn" type="button" style="width:100%;">현재 MP3 파일 저장 / 공유</button>
+      <div class="hint-box"><div class="hint-label" id="driveNowLabel">대기 중 · 전체 MP3 (11:10)</div><div style="font-size:13px;color:var(--quiet);">#10·#11·#12·#14·#15 다섯 회차 모두 약 3초 쉼이 들어간 운전용 MP3가 앱 안에 들어 있어요. 회차를 바꾸면 그 회차 오디오가 바로 나와요.</div></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const LESSONS = {"10": {"label": "#10", "title": "수동태 · 맥도날드송 · stop/remember/forget", "sub": "기초반 2-2 #10 · be p.p. & 동명사/to부정사", "patterns": [["be + p.p. (+ by ~)", "수동태: '~에 의해 ~되다' (was/are/will be p.p.)"], ["I've heard about ~ / Did you hear about ~?", "~에 대해 들어봤어 / 그 소식 들었어?"], ["I came to see how [형용사] it is", "얼마나 ~한지 보러 왔어 (어순 주의!)"], ["Don't forget to V / have room for ~", "~하는 거 잊지 마 / ~ 먹을 배가 남아 있다"], ["stop / remember / forget + -ing vs to V", "-ing는 했던 일(과거), to V는 할 일(미래)"]], "items": [["l10_1", "숙제(수동태)", "그 음식은 유명한 쉐프에 의해 만들어졌어.", "The food was made by a famous chef.", "was made by", "the food was made"], ["l10_2", "숙제(수동태)", "그 자전거는 내 남편에 의해 수리되었어.", "The bicycle was repaired by my husband.", "was repaired by", "repaired by"], ["l10_3", "숙제(수동태)", "그녀는 할머니에 의해 길러졌어. 그래서 할머니를 정말 사랑해.", "She was raised by her grandmother. That's why she loves her grandmother so much.", "was raised by / That's why", "raised by"], ["l10_4", "숙제(수동태)", "많은 차 사고가 스마트폰에 의해 유발된다.", "Many car accidents are caused by smartphones.", "are caused by", "caused by"], ["l10_5", "숙제(수동태)", "많은 차 사고가 스마트폰 사용에 의해 유발된다.", "Many car accidents are caused by using smartphones.", "are caused by using", "caused by"], ["l10_6", "숙제(수동태)", "빌딩의 불들은 컴퓨터에 의해 컨트롤된다.", "Lights in this building are controlled by computers.", "are controlled by", "controlled by"], ["l10_7", "숙제(수동태)", "모든 짐은 내 친구에 의해 옮겨질 거야.", "All the luggage will be moved by my friend.", "will be moved by", "will be moved"], ["l10_8", "표현", "그 식당에 대해 들어봤어.", "I've heard about that restaurant.", "I've heard about", "heard about"], ["l10_9", "표현", "그 소식 들었어?", "Did you hear about the news?", "Did you hear about", "did you hear about"], ["l10_10", "표현", "그 집이 얼마나 큰지 보러 왔어.", "I came to see how big the house is.", "I came to see how big...", "how big"], ["l10_11", "표현", "이곳이 얼마나 아름다운지 보러 왔어.", "I came to see how beautiful this place is.", "how beautiful this place is", "how beautiful"], ["l10_12", "표현", "감자튀김이 눅눅해졌어. 이제 안 바삭해.", "The fries got soggy. They're not crispy anymore.", "got soggy / crispy", "not crispy"], ["l10_13", "표현", "이 당근 진짜 아삭하고 신선하다.", "This carrot is really crunchy and fresh.", "crunchy vs crispy", "crunchy"], ["l10_14", "표현", "나는 디저트 먹을 배는 항상 남아 있어.", "I always have room for dessert.", "have room for", "room for dessert"], ["l10_15", "표현", "한 명 더 들어올 자리가 있어?", "Do we have room for one more person?", "have room for", "room for one more"], ["l10_16", "표현", "오레오 맥플러리 하나 주세요.", "Can I get an Oreo McFlurry?", "Can I get ~?", "can i get"], ["l10_17", "동명사/toV", "그만 걱정해. 다 잘될 거야.", "Stop worrying. Everything will be fine.", "stop + -ing (하던 일 중단)", "stop worrying"], ["l10_18", "동명사/toV", "나 요즘 커피 끊었어.", "I stopped drinking coffee.", "stop + -ing", "stopped drinking"], ["l10_19", "동명사/toV", "사진 찍으려고 멈췄어.", "We stopped to take some pictures.", "stop + to V (~하려고 멈춤)", "take some pictures"], ["l10_20", "동명사/toV", "우리 그 영화 같이 봤던 거 기억나?", "Do you remember watching that movie together?", "remember + -ing (과거)", "remember watching"], ["l10_21", "동명사/toV", "나가기 전에 문 잠그는 거 기억해!", "Remember to lock the door before you leave.", "remember + to V (할 일)", "lock the door"], ["l10_22", "동명사/toV", "내일 우산 챙겨오는 거 기억해!", "Remember to bring an umbrella tomorrow.", "remember + to V", "bring an umbrella"], ["l10_23", "동명사/toV", "너한테 그 얘기 했던 걸 깜빡했어.", "I forgot I told you about that.", "forget + (that) 주어+동사", "forgot i told you"], ["l10_24", "동명사/toV", "너한테 전화하는 걸 깜빡했어.", "I forgot to call you.", "forget + to V (할 일)", "forgot to call you"], ["l10_25", "동명사/toV", "문 잠그는 걸 깜빡했어.", "I forgot to lock the door.", "forget + to V", "forgot to lock the door"]], "movies": []}, "11": {"label": "#11", "title": "regret/try · would 과거 기준 미래·거부", "sub": "기초반 2-2 #11 · 시제일치 & wouldn't 거부", "patterns": [["regret + -ing vs to V", "-ing는 후회(과거), to V는 유감스럽게도 ~하다(공식 안내)"], ["has been canceled", "취소돼서 지금 없는 결과에 초점 (과거 단순 was와 차이)"], ["try + -ing vs to V", "-ing는 시험 삼아 해보다, to V는 애쓰고 노력하다"], ["과거 시점 미래 would", "said/thought/promised 뒤에 will 대신 would"], ["과거의 거부·완강함 wouldn't", "사람은 '안 하려 했다', 사물은 '도무지 안 되더라'"]], "items": [["l11_1", "regret", "그 말 한 거 후회해.", "I regret saying that.", "regret + -ing", "regret saying"], ["l11_2", "regret", "그때 그 일 그만둔 걸 후회해.", "I regret quitting that job.", "regret + -ing", "regret quitting"], ["l11_3", "regret", "그 기회를 놓친 게 후회돼.", "I regret missing that opportunity.", "regret + -ing", "regret missing"], ["l11_4", "regret", "유감스럽게도 예약이 취소되었음을 알려드립니다.", "We regret to inform you that your reservation has been canceled.", "regret to inform", "regret to inform"], ["l11_5", "canceled", "오늘 회의가 취소됐어.", "Today's meeting has been canceled.", "has been canceled", "has been canceled"], ["l11_6", "canceled", "비행기가 취소됐어.", "My flight has been canceled.", "has been canceled", "flight has been canceled"], ["l11_7", "try", "잠이 안 오면 따뜻한 우유를 마셔 봐.", "Try drinking some warm milk if you can't sleep.", "try + -ing (시험 삼아)", "try drinking"], ["l11_8", "try", "영어 자막으로 영화를 보는 걸 시도해 봐.", "Try watching movies with English subtitles.", "try + -ing", "english subtitles"], ["l11_9", "try", "나 일찍 일어나려고 노력 중이야.", "I'm trying to wake up early.", "try + to V (노력)", "trying to wake up"], ["l11_10", "try", "나 화내지 않으려고 노력했어.", "I tried not to get angry.", "try not to V", "not to get angry"], ["l11_11", "과거 미래", "그는 나중에 전화하겠다고 말했다.", "He said he would call me later.", "said + would", "said he would"], ["l11_12", "과거 미래", "회의가 하루 종일 계속될 줄 알았어.", "I thought the meeting would last all day.", "thought + would", "last all day"], ["l11_13", "과거 미래", "그녀는 내 프로젝트를 도와주겠다고 약속했다.", "She promised she would help me with my project.", "promised + would", "she would help"], ["l11_14", "과거 미래", "그녀는 그가 곧 올 거라고 생각했어요.", "She thought he would come soon.", "thought + would", "come soon"], ["l11_15", "과거 미래", "그들은 내년에 일본에 여행할 계획이었어요.", "They planned that they would travel to Japan next year.", "planned + would", "travel to japan"], ["l11_16", "과거 미래", "나는 그것이 쉬울 거라고 믿었었어.", "I believed it would be easy.", "believed + would", "would be easy"], ["l11_17", "과거 미래", "나는 그녀가 그 선물을 좋아할 줄 알았어요.", "I knew she would love the gift.", "knew + would", "love the gift"], ["l11_18", "과거 미래", "우리는 한국팀이 우승할 것이라고 예상했어요.", "We expected that the Korean team would win the championship.", "expected + would", "win the championship"], ["l11_19", "과거 거부", "문이 안 열리더라고!", "The door wouldn't open.", "사물 wouldn't", "door wouldn't open"], ["l11_20", "과거 거부", "그는 누구 말도 들으려 하지 않았어.", "He wouldn't listen to anyone.", "사람 wouldn't", "wouldn't listen"], ["l11_21", "과거 거부", "두통이 도무지 사라지지 않았어.", "My headache wouldn't go away.", "wouldn't go away", "wouldn't go away"], ["l11_22", "과거 거부", "기침이 며칠 동안이나 안 없어졌어.", "The cough wouldn't go away for days.", "wouldn't go away", "go away for days"], ["l11_23", "과거 거부", "비가 하루 종일 그치지 않았어.", "The rain wouldn't go away all day.", "wouldn't go away", "rain wouldn't"]], "movies": [["Titanic", "I told you I would get you in trouble.", "i would get you in trouble"], ["The Shawshank Redemption", "I never thought I would see him again.", "never thought i would see"], ["Harry Potter 1", "Nobody knew what would happen to you after that night.", "what would happen to you"]]}, "12": {"label": "#12", "title": "would 과거 반복 습관 · 가정법 과거", "sub": "기초반 2-2 #12 · used to 구분 & If I were...", "patterns": [["would (과거 반복 습관)", "동작 동사 + 시간 맥락(어릴 때 등)만 가능 (~하곤 했다)"], ["used to vs would", "살았다·알았다·외로웠다 같은 상태/감정 동사는 used to만!"], ["If + 과거동사, 주어 + would + V", "가정법 과거: 만약 ~라면 ~할 텐데 (현재 반대 상상)"]], "items": [["l12_1", "거부 복습", "그 개는 우리를 따라오지 않으려고 했어요.", "The dog wouldn't follow us.", "wouldn't follow / come with us", "wouldn't follow"], ["l12_2", "거부 복습", "그 아기는 울음을 멈추지 않았어요.", "The baby wouldn't stop crying.", "wouldn't stop crying", "stop crying"], ["l12_3", "거부 복습", "내 몸이 그날 어떤 음식도 받아들이지 않더라.", "My body wouldn't accept any food that day.", "wouldn't accept", "wouldn't accept"], ["l12_4", "거부 복습", "그는 먹으려 하지 않았다.", "He would not eat.", "would not (강조)", "would not eat"], ["l12_5", "used to", "그녀는 예전에 머리가 길었어요.", "She used to have long hair.", "상태동사 → used to만 가능", "used to have"], ["l12_6", "used to", "우리는 예전에 친한 친구였어요.", "We used to be close friends.", "상태동사 → used to만 가능", "used to be"], ["l12_7", "used to", "저는 동화를 믿곤 했어요.", "I used to believe in fairy tales.", "감정·인지 → used to만 가능", "used to believe"], ["l12_8", "과거 습관", "서울에 살 때는 매일 지하철 타곤 했어요.", "When I lived in Seoul, I would take the subway every day.", "동작 반복 + 시간 맥락", "take the subway"], ["l12_9", "과거 습관", "어릴 때는 종이비행기 많이 만들곤 했어요.", "When we were kids, we would make paper airplanes.", "would make", "paper airplanes"], ["l12_10", "과거 습관", "시간 날 때면 영화를 많이 보곤 했어요.", "When I had free time, I would watch a lot of movies.", "would watch", "watch a lot of movies"], ["l12_11", "과거 습관", "어렸을 때 나는 매일 저녁 밖에서 놀곤 했다.", "When I was a child, I would play outside every evening.", "would play outside", "play outside"], ["l12_12", "과거 습관", "우리 아빠는 매일 밤 잠자리 동화를 들려주시곤 했다.", "My dad would tell me bedtime stories every night.", "would tell me", "bedtime stories"], ["l12_13", "과거 습관", "그들은 매년 8월에 캠핑을 가곤 했어.", "They would go camping every year in August.", "would go camping", "go camping"], ["l12_14", "과거 습관", "매년 크리스마스마다 우리 가족은 선물을 주고받곤 했다.", "Every Christmas, our family would gather and exchange gifts.", "would gather and exchange", "exchange gifts"], ["l12_15", "가정법", "내가 부자라면 전 세계를 여행할 텐데.", "If I were rich, I would travel the world.", "If I were ~, I would ~", "travel the world"], ["l12_16", "가정법", "그녀가 더 열심히 공부하면 시험에 합격할 텐데.", "If she studied harder, she would pass the exam.", "If + 과거, would + V", "pass the exam"], ["l12_17", "가정법", "내가 시간이 있으면 갈 텐데.", "I would go if I had the time.", "would go if I had", "if i had the time"], ["l12_18", "가정법", "내가 너라면 그 일을 받을 것 같아.", "If I were you, I would take the job.", "If I were you, I would ~", "if i were you"], ["l12_19", "가정법", "내가 너라면 기다릴 텐데.", "If I were you, I would wait.", "If I were you, I would ~", "i would wait"], ["l12_20", "가정법", "그들이 더 큰 집으로 이사하면 더 행복할 거야.", "They would be happier if they moved to a bigger house.", "would be happier if ~", "bigger house"]], "movies": [["Breaking Bad", "The car wouldn't start.", "car wouldn't start"], ["Grey's Anatomy", "He wouldn't apologize.", "wouldn't apologize"], ["The Notebook", "We would spend every day together that summer.", "spend every day together"], ["Finding Nemo", "He would always tell me stories about the ocean.", "stories about the ocean"]]}, "14": {"label": "#14", "title": "would 추측 · 정중한 요청 · 바람", "sub": "기초반 2-2 #14 · Would you / mind / rather", "patterns": [["That would be ~ / That would explain ~", "상황을 바탕으로 한 추측·추론 ('~일 거야')"], ["Would you + V / Would you like + 명사·to V", "부드러운 부탁·제안·초대"], ["Would you mind + -ing / if I + 과거동사", "정중한 부탁 / 허락 구하기"], ["I would rather V / I wish you would V", "~하는 게 낫겠다(선호) / ~좀 했으면 좋겠다(바람)"]], "items": [["l14_1", "가정법·추측", "날씨가 맑다면 우리가 해변에 갈 텐데.", "If it were sunny, we would go to the beach.", "If it were ~, we would", "go to the beach"], ["l14_2", "가정법·추측", "너는 초대를 받는다면 파티에 갈 거야?", "Would you go to the party if you were invited?", "Would you ~ if ~?", "if you were invited"], ["l14_3", "가정법·추측", "아마 그가 파티에 올 거야.", "He would probably come to the party.", "would probably", "probably come"], ["l14_4", "가정법·추측", "그게 가장 큰 이유일 거야.", "That would be the main reason.", "That would be ~", "main reason"], ["l14_5", "가정법·추측", "아마 그게 왜 그녀가 그렇게 화가 났는지를 설명해 주겠네.", "That would explain why she was so upset.", "That would explain ~", "that would explain"], ["l14_6", "가정법·추측", "그렇다면 그게 문제겠네.", "That would be the problem, then.", "That would be ~", "the problem then"], ["l14_7", "정중한 요청", "창문 좀 열어주시겠어요?", "Would you open the window?", "Would you + V", "open the window"], ["l14_8", "정중한 요청", "샌드위치 드실래요?", "Would you like a sandwich?", "Would you like + 명사", "would you like a sandwich"], ["l14_9", "정중한 요청", "창문 좀 닫아 주시겠어요?", "Would you mind closing the window?", "Would you mind + -ing", "closing the window"], ["l14_10", "정중한 요청", "제가 여기 앉아도 될까요?", "Would you mind if I sat here?", "Would you mind if I + 과거", "mind if i sat here"], ["l14_11", "정중한 요청", "소금 좀 건네 주시겠어요?", "Would you please pass the salt?", "pass + 사물", "pass the salt"], ["l14_12", "정중한 요청", "차 한잔 하실래요?", "Would you like some tea?", "Would you like some ~?", "like some tea"], ["l14_13", "정중한 요청", "일정을 조정하는 것을 고려해 주시겠어요?", "Would you consider changing the schedule?", "consider + -ing", "changing the schedule"], ["l14_14", "정중한 요청", "문 좀 잡아주시겠어요?", "Would you please hold the door?", "hold the door", "hold the door"], ["l14_15", "정중한 요청", "에어컨 좀 꺼주시겠어요?", "Would you mind turning off the air conditioner?", "turning off", "air conditioner"], ["l14_16", "감정·바람", "그는 그 소식 들으면 정말 기뻐할 거야.", "He would be thrilled to hear the news.", "would be thrilled to", "hear the news"], ["l14_17", "감정·바람", "너 거짓말 좀 그만했으면 좋겠어.", "I wish you would stop lying.", "I wish you would ~", "stop lying"], ["l14_18", "감정·바람", "나 오늘 밤엔 집에 있고 싶어.", "I would rather stay home tonight.", "would rather + V", "stay home tonight"], ["l14_19", "감정·바람", "언젠가 파리를 방문한다면 정말 멋질 거야.", "It would be great to visit Paris someday.", "It would be great to V", "visit paris"]], "movies": [["Beauty and the Beast", "Would you like to have dinner with me tonight?", "dinner with me tonight"], ["The Devil Wears Prada", "Would you mind waiting outside?", "waiting outside"], ["Titanic", "Would you like me to draw you?", "like me to draw you"]]}, "15": {"label": "#15", "title": "would 완전 정복 (의견·제안·반문·스토리)", "sub": "기초반 2-2 #15 · 12/24·31 방학 → 1/7(목) 수업", "patterns": [["Would you like ~? / Would you mind -ing?", "정중한 제안·부탁 (consider / mind 뒤엔 꼭 -ing)"], ["It would be great / amazing / nice + to V", "~하면 정말 좋을 것 같아 (희망·기대·아이디어)"], ["I'd say ~ / I'd think ~ / I wouldn't say ~", "단정하지 않고 부드럽게 내 생각·판단 말하기"], ["I would suggest / recommend + 명사·-ing·that", "~하는 게 좋을 것 같아요 / 추천해요"], ["Why / How / Who would ~?", "반문·의아함·불신 강조 (“내가 왜 ~하겠어?”)"]], "items": [["hw1", "숙제", "커피 드실래요? (커피 원하세요?)", "Would you like some coffee?", "정중한 제안", "would you like some coffee"], ["hw2", "숙제", "디저트 드실래요? (디저트 원하세요?)", "Would you like some dessert?", "정중한 제안", "would you like some dessert"], ["hw3", "숙제", "오늘 저녁 식사에 함께 하시겠어요?", "Would you like to join us for dinner tonight?", "정중한 초대", "would you like to join us"], ["hw4", "숙제", "계획을 변경하는 것을 고려해 주시겠어요?", "Would you consider changing the plan?", "consider + -ing", "would you consider"], ["hw5", "숙제", "그 파티에 정말 가고 싶어요.", "I'd love to go to the party.", "강한 의향·희망", "I'd love to go"], ["hw6", "숙제", "우리 회의를 다시 스케줄 잡는 게 가능할까요?", "Would it be possible to reschedule our meeting?", "정중한 가능 여부 질문", "would it be possible"], ["hw7", "숙제", "당신의 도움에 감사드리고 싶습니다.", "I would like to thank you for your help.", "정중한 감사", "would like to thank you"], ["hw8", "숙제", "그 실수에 대해 사과드리고 싶습니다.", "I would like to apologize for the mistake.", "정중한 사과", "like to apologize"], ["hw9", "숙제", "이 문서의 오류를 확인해 주시겠어요?", "Would you please check this document for errors?", "mind + -ing 가능", "would you mind checking"], ["hw10", "숙제", "이 일을 도와주시겠어요?", "Would you mind helping me with this task?", "mind + -ing", "would you mind helping me"], ["hw11", "숙제", "금요일까지 서류를 보내주시면 감사하겠습니다.", "I would appreciate it if you could send the documents by Friday.", "정중한 요청·감사", "would appreciate it if you could"], ["w1", "바람·선호", "언제 커피 한잔 하면 좋겠네요.", "It would be great to grab coffee sometime.", "It would be great + to V", "it would be great to"], ["w2", "바람·선호", "(너를) 곧 다시 보면 정말 좋을 텐데.", "It would be great to see you again soon.", "It would be great + to V", "see you again soon"], ["w3", "바람·선호", "이번 주말에 쉬면 정말 좋을 것 같아.", "It would be great to take a break this weekend.", "It would be great + to V", "take a break"], ["w4", "바람·선호", "언젠가 함께 여행하면 좋겠어.", "It would be great to travel together someday.", "It would be great + to V", "it would be great"], ["w5", "바람·선호", "오로라를 보는 건 정말 멋질 거야.", "It would be amazing to see the Aurora.", "It would be amazing + to V", "it would be amazing"], ["w6", "바람·선호", "당신을 언젠가 직접 만나면 좋겠어요.", "It would be nice to meet you in person someday.", "It would be nice + to V", "nice to meet you in person"], ["w7", "바람·선호", "서핑 배우면 정말 멋질 것 같아.", "It would be awesome to learn how to surf.", "It would be awesome + to V", "it would be awesome"], ["o1", "완곡한 의견", "내 생각엔 그건 좀 비싼 것 같아.", "I'd say that's a little expensive.", "I'd say ~", "i would say"], ["o2", "완곡한 의견", "내 생각에는 우리가 기다리는 게 좋을 것 같아.", "I'd say we should wait.", "I'd say ~", "we should wait"], ["o3", "완곡한 의견", "내 생각엔 그 사람은 좋은 사람인 것 같아.", "I'd say he's a nice guy.", "I'd say ~", "he's a nice guy"], ["o4", "완곡한 의견", "내 생각엔 그게 더 쉬울 것 같은데.", "I'd think that would be easier.", "I'd think ~", "i would think"], ["o5", "완곡한 의견", "먼저 전화해 보는 게 좋을 것 같아요.", "I would suggest calling first.", "suggest + -ing", "i would suggest"], ["o6", "완곡한 의견", "조금 일찍 출발하는 게 좋을 것 같아요.", "I would suggest leaving a little earlier.", "suggest + -ing", "i would suggest"], ["o7", "완곡한 의견", "그 식당에 한번 가보는 걸 추천해요.", "I would recommend trying that restaurant.", "recommend + -ing", "i would recommend"], ["o8", "완곡한 의견", "미리 예약하는 걸 추천해요.", "I would recommend making a reservation in advance.", "recommend + -ing", "in advance"], ["q1", "깜짝 퀴즈", "나는 우리가 영원히 친구로 지낼 거라고 생각했어요.", "I thought we would be friends forever.", "과거 시점 미래", "friends forever"], ["q2", "깜짝 퀴즈", "어렸을 때 크리스마스마다 무엇을 하곤 했나요?", "What would you do every Christmas when you were a kid?", "과거 반복 습관", "when you were a kid"], ["q3", "깜짝 퀴즈", "여러분과 제 경험을 나누고 싶어요.", "I would like to share my experience with you.", "정중한 희망·바람", "would like to share"], ["q4", "깜짝 퀴즈", "다시 스무 살이 될 수 있다면 무엇을 하고 싶나요?", "What would you do if you could be twenty again?", "가정법 과거 결과", "what would you do if"], ["q5", "깜짝 퀴즈", "행복에는 나이 제한이 없다고 생각해요.", "I would say there's no age limit on happiness.", "완곡한 의견·판단", "no age limit"], ["r1", "반문", "내가 왜 마음을 바꾸겠어?", "Why would I change my mind?", "반문·부정", "why would i change"], ["r2", "반문", "내가 그걸 어떻게 알겠어?", "How would I know?", "반문·의아함", "how would i know"], ["r3", "반문", "내가 왜 거짓말을 하겠어?", "Why would I lie?", "반문·불신", "why would i lie"], ["r4", "반문", "누가 그런 말을 믿겠어?", "Who would believe that?", "반문·불신", "who would believe that"], ["r5", "반문", "내가 왜 그런 짓을 하겠어?", "Why would I do that?", "반문·부정", "why would i do that"]], "movies": [["Love Actually (2003)", "Would you like it gift-wrapped?", "gift wrapped"], ["The Bourne Identity (2002)", "Now why would I know that?", "why would i know that"], ["Rosencrantz & Guildenstern", "How would I know?", "how would i know"]]}};
+const LESSON_ORDER = ["10","11","12","14","15"];
+const STORY_USAGES = [
+  { id:"s1", phrase:"wouldn't listen to me", type:"과거의 거부·의지의 부정", note:"'들으려 하지 않았다'는 완강함" },
+  { id:"s2", phrase:"would argue every Sunday", type:"과거의 반복적인 습관", note:"일요일마다 반복되던 행동" },
+  { id:"s3", phrase:"one day I would understand", type:"과거 시점에서 바라본 미래", note:"과거 입장에서 바라본 앞날" },
+  { id:"s4", phrase:"I would probably do the same thing", type:"가정법 과거의 결과", note:"if I were in his shoes의 결과" },
+  { id:"s5", phrase:"I'd like to ask him", type:"정중한 희망·바람", note:"부드러운 바람 표현" },
+  { id:"s6", phrase:"Would you like to grab a coffee sometime?", type:"정중한 제안·초대", note:"부담 없는 제안" },
+  { id:"s7", phrase:"I would say that's a pretty good place to start", type:"완곡한 의견·판단", note:"단정하지 않고 부드럽게 말함" }
+];
+
+/* ---------- 공개 웹(GitHub Pages) 감지 ---------- */
+const IS_PUBLIC_WEB = location.hostname.includes("github.io") || location.protocol === "file:";
+if (IS_PUBLIC_WEB) document.documentElement.classList.add("public-web");
+
+/* ---------- 이름별 진도 ---------- */
+const DEFAULT_PROFILE = "윤아";
+const PROFILES_KEY = "profiles";
+const ACTIVE_PROFILE_KEY = "activeProfile";
+function loadProfiles() {
+  let arr = [];
+  try { arr = JSON.parse(localStorage.getItem(PROFILES_KEY) || "[]"); } catch (e) { arr = []; }
+  if (!Array.isArray(arr)) arr = [];
+  const out = [];
+  arr.forEach(x => {
+    if (typeof x === "string") {
+      const n = x.trim();
+      if (n && !out.includes(n)) out.push(n);
+    }
+  });
+  if (!out.includes(DEFAULT_PROFILE)) out.unshift(DEFAULT_PROFILE);
+  return out;
+}
+let profiles = loadProfiles();
+let activeProfile = sessionStorage.getItem(ACTIVE_PROFILE_KEY) || DEFAULT_PROFILE;
+if (!profiles.includes(activeProfile)) activeProfile = profiles[0] || DEFAULT_PROFILE;
+
+// 예전 이름 없는 진도(status:<id>)는 윤아 것으로 옮겨요.
+(function migrateLegacyStatus() {
+  const legacy = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.indexOf("status:") === 0 && k.split(":").length === 2) legacy.push(k);
+  }
+  legacy.forEach(k => {
+    const nk = "status:" + DEFAULT_PROFILE + ":" + k.slice(7);
+    if (localStorage.getItem(nk) === null) localStorage.setItem(nk, localStorage.getItem(k));
+    localStorage.removeItem(k);
+  });
+})();
+function statusKey(id) { return "status:" + activeProfile + ":" + id; }
+function getStatus(id) {
+  const v = localStorage.getItem(statusKey(id));
+  if (v !== null) return v;
+  if (activeProfile === DEFAULT_PROFILE) return localStorage.getItem("status:" + id) || "";
+  return "";
+}
+function setStatus(id, val) {
+  const k = statusKey(id);
+  if (!val) localStorage.removeItem(k);
+  else localStorage.setItem(k, val);
+  if (activeProfile === DEFAULT_PROFILE) localStorage.removeItem("status:" + id);
+  updateHero();
+}
+
+let currentLesson = sessionStorage.getItem("lesson") || "15";
+if (!LESSONS[currentLesson]) currentLesson = "15";
+let activeTab = sessionStorage.getItem("tab") || "learn";
+let quizCat = "전체", listCat = "전체", quizMode = "all", hideAllEn = false;
+let revealedIds = new Set(), quizOrder = [], quizIdx = 0;
+
+function curItems() {
+  return LESSONS[currentLesson].items.map(r => ({ id:r[0], cat:r[1], ko:r[2], en:r[3], pat:r[4], clip:r[5] }));
+}
+function curCats() {
+  const s = new Set(curItems().map(x => x.cat));
+  return ["전체", ...s];
+}
+function updateHero() {
+  const L = LESSONS[currentLesson];
+  const items = curItems();
+  let done = 0, hard = 0;
+  for (const it of items) {
+    const s = getStatus(it.id);
+    if (s === "done") done++; else if (s === "hard") hard++;
+  }
+  document.getElementById("heroSub").textContent = L.sub;
+  document.getElementById("heroLessonBadge").textContent = L.label;
+  document.getElementById("heroDone").innerHTML = `${done}<span>/ ${items.length}</span>`;
+  document.getElementById("heroHard").textContent = `${activeProfile} · 헷갈림 ${hard}개`;
+  document.getElementById("heroBar").style.width = `${items.length ? Math.round((done/items.length)*100) : 0}%`;
+}
+function renderLessonBar() {
+  const bar = document.getElementById("lessonBar");
+  bar.innerHTML = "";
+  LESSON_ORDER.forEach(k => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "lesson-pill" + (k === currentLesson ? " active" : "");
+    b.textContent = LESSONS[k].label + (k === "15" ? " (최신)" : "");
+    b.addEventListener("click", () => {
+      currentLesson = k;
+      sessionStorage.setItem("lesson", k);
+      quizCat = "전체"; listCat = "전체"; quizIdx = 0;
+      quizOrder = curItems().map(x => x.id);
+      renderAll();
+    });
+    bar.appendChild(b);
+  });
+}
+function renderCatChips(id, current, onPick) {
+  const el = document.getElementById(id);
+  el.innerHTML = "";
+  curCats().forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (c === current ? " active" : "");
+    b.textContent = c; b.addEventListener("click", () => onPick(c)); el.appendChild(b);
+  });
+}
+function renderLearn() {
+  const L = LESSONS[currentLesson];
+  document.getElementById("learnTitle").textContent = `${L.label} · ${L.title}`;
+  document.getElementById("learnCountTag").textContent = `${L.items.length}문장`;
+  const pEl = document.getElementById("patternList");
+  pEl.innerHTML = "";
+  L.patterns.forEach(([en, ko]) => {
+    const d = document.createElement("div"); d.className = "pattern-box";
+    d.innerHTML = `<div class="pattern-en">${en}</div><div class="pattern-ko">${ko}</div>`;
+    pEl.appendChild(d);
+  });
+  document.getElementById("storyCard").classList.toggle("hide", currentLesson !== "15");
+  if (currentLesson === "15") renderStory();
+  renderList();
+}
+let activeStoryId = "s1";
+function renderStory() {
+  const p = document.getElementById("storyParagraph");
+  const chip = (id, text) => `<span class="would-chip${activeStoryId===id?" active":""}" data-sid="${id}">${text}</span>`;
+  p.innerHTML = `When I was younger, my dad ${chip("s1","wouldn't listen to me")}, and we ${chip("s2","would argue every Sunday")}. Back then, I had no idea that ${chip("s3","one day I would understand him")}. Looking back, if I were in his shoes, ${chip("s4","I would probably do the same thing")}. So now, ${chip("s5","I'd like to ask him")}, “${chip("s6","Would you like to grab a coffee sometime?")}”—because ${chip("s7","I would say that's a pretty good place to start")}.`;
+  p.querySelectorAll(".would-chip").forEach(el => el.addEventListener("click", () => { activeStoryId = el.dataset.sid; renderStory(); }));
+  const cur = STORY_USAGES.find(u => u.id === activeStoryId) || STORY_USAGES[0];
+  document.getElementById("storyDetail").innerHTML = `<div class="hint-label">${cur.type}</div><div style="font-size:15px;font-weight:700;margin-bottom:4px;">"${cur.phrase}"</div><div style="font-size:13px;color:var(--quiet);">${cur.note}</div>`;
+  const list = document.getElementById("storyList"); list.innerHTML = "";
+  STORY_USAGES.forEach(u => {
+    const b = document.createElement("button"); b.type = "button";
+    b.className = "usage-item" + (u.id === activeStoryId ? " active" : "");
+    b.innerHTML = `<span class="u-phrase">${u.type}</span><span class="u-desc">탭</span>`;
+    b.addEventListener("click", () => { activeStoryId = u.id; renderStory(); });
+    list.appendChild(b);
+  });
+}
+function renderList() {
+  renderCatChips("listCats", listCat, c => { listCat = c; renderList(); });
+  const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+  const filtered = curItems().filter(it => {
+    if (listCat !== "전체" && it.cat !== listCat) return false;
+    if (!q) return true;
+    return [it.ko, it.en, it.pat, it.cat].some(v => v.toLowerCase().includes(q));
+  });
+  const cont = document.getElementById("listContainer"); cont.innerHTML = "";
+  if (!filtered.length) { cont.innerHTML = `<div class="card"><div class="empty">검색 결과가 없어요.</div></div>`; return; }
+  const groups = {};
+  for (const it of filtered) (groups[it.cat] = groups[it.cat] || []).push(it);
+  for (const [cat, list] of Object.entries(groups)) {
+    const t = document.createElement("div"); t.className = "list-group-title"; t.textContent = `${cat} (${list.length})`; cont.appendChild(t);
+    const card = document.createElement("div"); card.className = "card"; card.style.padding = "8px 16px"; card.style.gap = "2px";
+    list.forEach(it => {
+      const st = getStatus(it.id);
+      const row = document.createElement("div"); row.className = "row-item";
+      const chk = document.createElement("button"); chk.type = "button";
+      chk.className = "chk" + (st === "done" ? " done" : st === "hard" ? " hard" : "");
+      if (st === "done") chk.innerHTML = `<svg class="glyph" style="width:15px;height:15px;"><use href="#glyph-check"></use></svg>`;
+      else if (st === "hard") chk.textContent = "!";
+      chk.addEventListener("click", () => { setStatus(it.id, st === "" ? "done" : st === "done" ? "hard" : ""); renderList(); });
+      const body = document.createElement("button"); body.type = "button"; body.className = "row-body";
+      const hidden = hideAllEn && !revealedIds.has(it.id);
+      body.innerHTML = `<div class="row-ko">${it.ko}</div>${hidden ? `<span class="row-en hidden-en">탭해서 영어 보기</span>` : `<div class="row-en">${it.en}</div>`}<div class="row-meta">${it.pat}</div>`;
+      body.addEventListener("click", () => { if (!hideAllEn) return; revealedIds.has(it.id) ? revealedIds.delete(it.id) : revealedIds.add(it.id); renderList(); });
+      row.appendChild(chk); row.appendChild(body); card.appendChild(row);
+    });
+    cont.appendChild(card);
+  }
+}
+function getQuizPool() {
+  const byId = Object.fromEntries(curItems().map(x => [x.id, x]));
+  if (!quizOrder.length || !byId[quizOrder[0]]) quizOrder = curItems().map(x => x.id);
+  return quizOrder.map(id => byId[id]).filter(it => {
+    if (!it) return false;
+    if (quizCat !== "전체" && it.cat !== quizCat) return false;
+    const s = getStatus(it.id);
+    if (quizMode === "todo" && s === "done") return false;
+    if (quizMode === "hard" && s !== "hard") return false;
+    return true;
+  });
+}
+function norm(s) {
+  return (s||"").toLowerCase().replace(/’/g,"'").replace(/\bi'd\b/g,"i would").replace(/\bwouldn't\b/g,"would not").replace(/\bthere's\b/g,"there is").replace(/\bthat's\b/g,"that is").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
+}
+function renderQuiz() {
+  renderCatChips("quizCats", quizCat, c => { quizCat = c; quizIdx = 0; renderQuiz(); });
+  document.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("active", b.dataset.mode === quizMode));
+  const pool = getQuizPool();
+  const card = document.getElementById("quizCard"), empty = document.getElementById("quizEmpty");
+  if (!pool.length) { card.classList.add("hide"); empty.classList.remove("hide"); return; }
+  card.classList.remove("hide"); empty.classList.add("hide");
+  if (quizIdx >= pool.length) quizIdx = 0;
+  if (quizIdx < 0) quizIdx = pool.length - 1;
+  const it = pool[quizIdx], st = getStatus(it.id);
+  document.getElementById("qCatTag").textContent = it.cat;
+  const stEl = document.getElementById("qStatusTag");
+  stEl.className = "tag" + (st === "done" ? " green" : st === "hard" ? " amber" : "");
+  stEl.textContent = st === "done" ? "완료" : st === "hard" ? "헷갈림" : "미완료";
+  document.getElementById("qKo").textContent = it.ko;
+  document.getElementById("qPattern").textContent = "포인트: " + it.pat;
+  document.getElementById("qHintText").textContent = it.pat;
+  document.getElementById("qHintBox").classList.add("hide");
+  document.getElementById("qInput").value = "";
+  document.getElementById("qResult").classList.add("hide");
+  document.getElementById("qClipLink").href = "https://www.playphrase.me/#/search?q=" + encodeURIComponent(it.clip);
+  document.getElementById("qPos").textContent = `${quizIdx+1} / ${pool.length}`;
+}
+function renderVideo() {
+  const L = LESSONS[currentLesson];
+  const card = document.getElementById("lessonMoviesCard");
+  const list = document.getElementById("lessonMoviesList");
+  document.getElementById("movieLessonTag").textContent = L.label;
+  list.innerHTML = "";
+  if (!L.movies || !L.movies.length) {
+    card.classList.add("hide"); return;
+  }
+  card.classList.remove("hide");
+  L.movies.forEach(([movie, quote, q]) => {
+    const a = document.createElement("a");
+    a.className = "clip-card";
+    a.href = "https://www.playphrase.me/#/search?q=" + encodeURIComponent(q);
+    a.innerHTML = `<div class="clip-top"><span class="tag">${movie}</span></div><div class="clip-quote">“${quote}”</div><div class="clip-title">탭해서 짧은 영화 문구 검색 (PlayPhrase)</div>`;
+    list.appendChild(a);
+  });
+}
+function switchTab(name) {
+  activeTab = name; sessionStorage.setItem("tab", name);
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+  ["learn","speak","video","drive"].forEach(t => document.getElementById("panel-"+t).classList.toggle("hide", t !== name));
+  if (name === "learn") renderLearn();
+  if (name === "speak") renderQuiz();
+  if (name === "video") renderVideo();
+  if (name === "drive") renderDrive();
+}
+function renderProfileBar() {
+  const box = document.getElementById("profileChips");
+  box.innerHTML = "";
+  profiles.forEach(name => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip" + (name === activeProfile ? " active" : "");
+    b.textContent = name;
+    b.setAttribute("aria-pressed", name === activeProfile ? "true" : "false");
+    b.addEventListener("click", () => {
+      if (activeProfile === name) return;
+      activeProfile = name;
+      sessionStorage.setItem(ACTIVE_PROFILE_KEY, name);
+      revealedIds.clear();
+      quizIdx = 0;
+      renderAll();
+    });
+    box.appendChild(b);
+  });
+}
+function renderAll() {
+  renderProfileBar();
+  renderLessonBar();
+  updateHero();
+  switchTab(activeTab);
+}
+
+/* 이름 추가 UI */
+const profileAddRow = document.getElementById("profileAddRow");
+const profileInput = document.getElementById("profileInput");
+function closeProfileAdd() { profileAddRow.classList.add("hide"); profileInput.value = ""; }
+function submitProfile() {
+  const name = (profileInput.value || "").replace(/:/g, "").replace(/\s+/g, " ").trim().slice(0, 12);
+  if (!name) { profileInput.focus(); return; }
+  if (!profiles.includes(name)) { profiles.push(name); localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles)); }
+  activeProfile = name;
+  sessionStorage.setItem(ACTIVE_PROFILE_KEY, name);
+  revealedIds.clear();
+  quizIdx = 0;
+  closeProfileAdd();
+  renderAll();
+}
+document.getElementById("addProfileBtn").addEventListener("click", () => {
+  if (profileAddRow.classList.contains("hide")) {
+    profileAddRow.classList.remove("hide");
+    profileInput.value = "";
+    profileInput.focus();
+  } else closeProfileAdd();
+});
+document.getElementById("profileSaveBtn").addEventListener("click", submitProfile);
+document.getElementById("profileCancelBtn").addEventListener("click", closeProfileAdd);
+profileInput.addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); submitProfile(); }
+  else if (e.key === "Escape") closeProfileAdd();
+});
+
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+document.getElementById("goStep2Btn").addEventListener("click", () => switchTab("speak"));
+document.getElementById("searchInput").addEventListener("input", renderList);
+document.getElementById("toggleAllEnBtn").addEventListener("click", () => {
+  hideAllEn = !hideAllEn; revealedIds.clear();
+  document.getElementById("toggleAllEnBtn").textContent = hideAllEn ? "영어 모두 보기" : "영어 숨기기";
+  renderList();
+});
+document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => { quizMode = b.dataset.mode; quizIdx = 0; renderQuiz(); }));
+document.getElementById("shuffleBtn").addEventListener("click", () => { quizOrder = curItems().map(x => x.id).sort(() => Math.random()-0.5); quizIdx = 0; renderQuiz(); });
+document.getElementById("hintBtn").addEventListener("click", () => document.getElementById("qHintBox").classList.toggle("hide"));
+document.getElementById("checkBtn").addEventListener("click", () => {
+  const pool = getQuizPool(); if (!pool.length) return;
+  const it = pool[quizIdx], user = norm(document.getElementById("qInput").value), target = norm(it.en);
+  const judge = document.getElementById("qJudge");
+  if (!user) judge.innerHTML = `<span class="tag">모범 답안</span>`;
+  else if (user === target) judge.innerHTML = `<span class="tag green">정확해요!</span>`;
+  else {
+    const w = target.split(" "), hit = w.filter(x => user.split(" ").includes(x)).length;
+    judge.innerHTML = hit/w.length >= 0.7 ? `<span class="tag amber">거의 맞았어요!</span>` : `<span class="tag red">다시 확인해 보세요</span>`;
+  }
+  document.getElementById("qEn").textContent = it.en;
+  document.getElementById("qResult").classList.remove("hide");
+});
+document.getElementById("markDoneBtn").addEventListener("click", () => { const pool = getQuizPool(); if (!pool.length) return; setStatus(pool[quizIdx].id, "done"); if (quizMode==="all") quizIdx++; renderQuiz(); });
+document.getElementById("markHardBtn").addEventListener("click", () => { const pool = getQuizPool(); if (!pool.length) return; setStatus(pool[quizIdx].id, "hard"); quizIdx++; renderQuiz(); });
+document.getElementById("prevBtn").addEventListener("click", () => { quizIdx--; renderQuiz(); });
+document.getElementById("nextBtn").addEventListener("click", () => { quizIdx++; renderQuiz(); });
+
+// Drive audio
+const audioEl = document.getElementById("driveAudio"), playToggleBtn = document.getElementById("playToggleBtn");
+const driveNowLabel = document.getElementById("driveNowLabel"), loopBtn = document.getElementById("loopBtn"), downloadMp3Btn = document.getElementById("downloadMp3Btn");
+const DRIVE_TRACKS = {
+  "10": [{ mode:"all", title:"10강 전체 MP3 (25문장)", sub:"수동태 · 표현 · 동명사/toV", len:"7:40", src:"drive_10.mp3", dl:"KT영어_10강_운전복습_여유버전.mp3", now:"#10 전체 MP3 (25문장 · 7:40)" }],
+  "11": [{ mode:"all", title:"11강 전체 MP3 (23문장)", sub:"regret/try · would 과거 미래·거부", len:"6:55", src:"drive_11.mp3", dl:"KT영어_11강_운전복습_여유버전.mp3", now:"#11 전체 MP3 (23문장 · 6:55)" }],
+  "12": [{ mode:"all", title:"12강 전체 MP3 (20문장)", sub:"would 과거 습관 · used to · 가정법", len:"6:39", src:"drive_12.mp3", dl:"KT영어_12강_운전복습_여유버전.mp3", now:"#12 전체 MP3 (20문장 · 6:39)" }],
+  "14": [{ mode:"all", title:"14강 전체 MP3 (19문장)", sub:"would 추측 · 정중한 요청 · 바람", len:"5:39", src:"drive_14.mp3", dl:"KT영어_14강_운전복습_여유버전.mp3", now:"#14 전체 MP3 (19문장 · 5:39)" }],
+  "15": [
+    { mode:"all", title:"전체 MP3 (36문장 + 스토리)", sub:"한 번에 쭉 재생돼요", len:"11:10", src:"drive_full.mp3", dl:"KT영어_15강_운전복습_여유버전.mp3", now:"전체 MP3 (36문장 + 스토리 · 11:10)" },
+    { mode:"p1", title:"Part 1 · 숙제 & 바람·선호", sub:"1~18번", len:"5:20", src:"drive_part1.mp3", dl:"KT영어_15강_Part1.mp3", now:"Part 1 (1~18번 · 5:20)" },
+    { mode:"p2", title:"Part 2 · 완곡한 의견 & 퀴즈 & 반문", sub:"19~36번 + 아빠 스토리", len:"5:51", src:"drive_part2.mp3", dl:"KT영어_15강_Part2.mp3", now:"Part 2 (19~36번 + 스토리 · 5:51)" }
+  ]
+};
+let driveMode = "all", driveLoop = false, driveRate = 1, currentSrc = "drive_full.mp3", currentDlName = "KT영어_15강_운전복습_여유버전.mp3", driveCurrent = null, driveLesson = null;
+function renderDrive() {
+  const tracks = DRIVE_TRACKS[currentLesson];
+  const changedLesson = driveLesson !== currentLesson;
+  driveLesson = currentLesson;
+  document.getElementById("driveTag").textContent = LESSONS[currentLesson].label + " 여유 버전";
+  const list = document.getElementById("driveTrackList");
+  list.innerHTML = "";
+  tracks.forEach((t, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "drive-track" + ((changedLesson ? i === 0 : t.mode === driveMode) ? " active" : "");
+    b.innerHTML = `<div><div class="dt-title">${t.title}</div><div class="dt-sub">${t.sub}</div></div><span class="dt-len">${t.len}</span>`;
+    b.addEventListener("click", () => {
+      list.querySelectorAll(".drive-track").forEach(x => x.classList.toggle("active", x === b));
+      loadDriveTrack(t, true);
+    });
+    list.appendChild(b);
+  });
+  if (changedLesson) {
+    audioEl.pause();
+    loadDriveTrack(tracks[0], false);
+    playToggleBtn.textContent = "재생";
+  } else {
+    const cur = tracks.find(t => t.mode === driveMode) || tracks[0];
+    if (currentSrc !== cur.src) loadDriveTrack(cur, false);
+  }
+}
+function loadDriveTrack(t, autoPlay) {
+  driveCurrent = t;
+  driveMode = t.mode;
+  currentSrc = t.src;
+  currentDlName = t.dl;
+  audioEl.src = currentSrc; audioEl.playbackRate = driveRate;
+  driveNowLabel.textContent = "대기 중 · " + t.now;
+  if (autoPlay) audioEl.play().catch(() => {});
+}
+playToggleBtn.addEventListener("click", () => { audioEl.paused ? audioEl.play().catch(()=>{}) : audioEl.pause(); });
+document.getElementById("rewBtn").addEventListener("click", () => audioEl.currentTime = Math.max(0, audioEl.currentTime - 10));
+document.getElementById("fwdBtn").addEventListener("click", () => audioEl.currentTime = Math.min(audioEl.duration || 0, audioEl.currentTime + 10));
+document.querySelectorAll("[data-rate]").forEach(btn => btn.addEventListener("click", () => {
+  driveRate = parseFloat(btn.dataset.rate); audioEl.playbackRate = driveRate;
+  document.querySelectorAll("[data-rate]").forEach(b => b.classList.toggle("active", b === btn));
+}));
+loopBtn.addEventListener("click", () => { driveLoop = !driveLoop; loopBtn.classList.toggle("active", driveLoop); loopBtn.textContent = driveLoop ? "반복 켜짐" : "반복 꺼짐"; });
+audioEl.addEventListener("play", () => playToggleBtn.textContent = "일시정지");
+audioEl.addEventListener("pause", () => playToggleBtn.textContent = "재생");
+audioEl.addEventListener("ended", () => { driveLoop && driveCurrent ? loadDriveTrack(driveCurrent, true) : (playToggleBtn.textContent = "재생", driveNowLabel.textContent = "재생 완료! 안전 운전하세요."); });
+downloadMp3Btn.addEventListener("click", async () => {
+  try {
+    const res = await fetch(currentSrc), blob = await res.blob(), url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = currentDlName;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+  } catch (e) { driveNowLabel.textContent = "채팅에 보내 드린 MP3 파일을 저장해 주세요."; }
+});
+
+renderAll();
+</script>
+</body>
+</html>
