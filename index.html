@@ -868,6 +868,7 @@ function renderDrive() {
     b.className = "drive-track" + ((changedLesson ? i === 0 : t.mode === driveMode) ? " active" : "");
     b.innerHTML = `<div><div class="dt-title">${t.title}</div><div class="dt-sub">${t.sub}</div></div><span class="dt-len">${t.len}</span>`;
     b.addEventListener("click", () => {
+      if (!playable) return;
       list.querySelectorAll(".drive-track").forEach(x => x.classList.toggle("active", x === b));
       loadDriveTrack(t, true);
     });
