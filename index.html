@@ -362,6 +362,12 @@ audio.native-audio { width: 100%; height: 44px; border-radius: 12px; }
       <div class="card-head"><h2 class="sec-title">운전하며 듣고 말하기</h2><span class="tag" id="driveTag">#15 여유 버전</span></div>
       <p class="prompt-note">한국어 질문 → 약 3초 쉼(직접 말하기) → 원어민 영어 → 3초 쉼 → 다시 한 번! 위에서 회차를 고르면 그 회차 운전 MP3로 바뀌어요.</p>
       <div id="driveTrackList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      <div class="hint-box hide" id="driveMiniNotice">
+        <div class="hint-label">이 회차 운전 MP3는 웹앱에 있어요</div>
+        <div style="font-size:13px;color:var(--quiet);margin-bottom:8px;">Pickle 앱 안에는 용량 때문에 #10·#11·#12·#14·#15 MP3만 들어 있어요. #1~#9 회차 운전 듣기는 아래 GitHub Pages 웹앱(Safari)에서 들을 수 있어요.</div>
+        <a class="btn-sub" href="https://radyuna-sys.github.io/Kt-english-giseda/" target="_blank" rel="noopener" style="min-height:44px;">웹앱에서 듣기</a>
+      </div>
+      <div id="drivePlayerBox" style="display:flex;flex-direction:column;gap:12px;">
       <audio class="native-audio" id="driveAudio" controls preload="metadata" src="drive_full.mp3"></audio>
       <div class="drive-controls">
         <button class="btn-sub" id="rewBtn" type="button" style="min-height:52px;">-10초</button>
@@ -377,6 +383,7 @@ audio.native-audio { width: 100%; height: 44px; border-radius: 12px; }
         <button class="chip chip-sm" id="loopBtn" type="button">반복 꺼짐</button>
       </div>
       <button class="btn-sub" id="downloadMp3Btn" type="button" style="width:100%;">현재 MP3 파일 저장 / 공유</button>
+      </div>
       <div class="hint-box"><div class="hint-label" id="driveNowLabel">대기 중 · 전체 MP3 (11:10)</div><div style="font-size:13px;color:var(--quiet);">#1~#5·#7~#9·#13~#15 열네 회차 모두 약 3초 쉼이 들어간 운전용 MP3가 앱 안에 들어 있어요. 회차를 바꾸면 그 회차 오디오가 바로 나와요. (#6은 교재가 없어 빠졌어요.)</div></div>
     </div>
   </section>
@@ -398,6 +405,9 @@ const STORY_USAGES = [
 /* ---------- 공개 웹(GitHub Pages) 감지 ---------- */
 const IS_PUBLIC_WEB = location.hostname.includes("github.io") || location.protocol === "file:";
 if (IS_PUBLIC_WEB) document.documentElement.classList.add("public-web");
+/* Pickle 미니앱은 용량 제한(30MB) 때문에 기존 7개 MP3만 들어 있어요. 나머지 회차 MP3는 GitHub Pages 웹앱에 있어요. */
+const MINI_APP_EMBEDDED = ["10","11","12","14","15"];
+function drivePlayable(lesson) { return IS_PUBLIC_WEB || MINI_APP_EMBEDDED.indexOf(lesson) >= 0; }
 
 /* ---------- 이름별 진도 ---------- */
 const DEFAULT_PROFILE = "윤아";
@@ -846,6 +856,10 @@ function renderDrive() {
   const changedLesson = driveLesson !== currentLesson;
   driveLesson = currentLesson;
   document.getElementById("driveTag").textContent = LESSONS[currentLesson].label + " 여유 버전";
+  const playable = drivePlayable(currentLesson);
+  const miniNotice = document.getElementById("driveMiniNotice"), playerBox = document.getElementById("drivePlayerBox");
+  if (miniNotice) miniNotice.classList.toggle("hide", playable);
+  if (playerBox) playerBox.classList.toggle("hide", !playable);
   const list = document.getElementById("driveTrackList");
   list.innerHTML = "";
   tracks.forEach((t, i) => {
@@ -859,6 +873,12 @@ function renderDrive() {
     });
     list.appendChild(b);
   });
+  if (!playable) {
+    audioEl.pause();
+    playToggleBtn.textContent = "재생";
+    driveNowLabel.textContent = "웹앱에서 들을 수 있어요 · " + LESSONS[currentLesson].label;
+    return;
+  }
   if (changedLesson) {
     audioEl.pause();
     loadDriveTrack(tracks[0], false);
